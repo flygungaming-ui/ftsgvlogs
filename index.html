@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>✨ BioLink — FTSG VLOGS</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ----- RESET & BASE ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #0a0a0f;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            padding: 20px;
+        }
+
+        /* ----- CARD (glassmorphism) ----- */
+        .biolink-card {
+            max-width: 420px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 48px;
+            padding: 36px 28px 32px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(168, 85, 247, 0.08);
+            text-align: center;
+            transition: transform 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* subtle glow orbs inside card */
+        .biolink-card::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.08), transparent 70%);
+            top: -120px;
+            right: -100px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .biolink-card::after {
+            content: '';
+            position: absolute;
+            width: 260px;
+            height: 260px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.07), transparent 70%);
+            bottom: -80px;
+            left: -80px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* ----- PROFILE PHOTO ----- */
+        .profile-wrapper {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .profile-ring {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, #00d4ff, #a855f7, #00d4ff);
+            background-size: 300% 300%;
+            animation: ringGlow 4s ease-in-out infinite alternate;
+            box-shadow: 0 0 50px rgba(0, 212, 255, 0.25);
+            margin: 0 auto;
+        }
+
+        .profile-ring img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            display: block;
+            object-fit: cover;
+            background: #1a1a24;
+            border: 2px solid #0a0a0f;
+        }
+
+        @keyframes ringGlow {
+            0% { background-position: 0% 50%; box-shadow: 0 0 40px rgba(0, 212, 255, 0.2); }
+            100% { background-position: 100% 50%; box-shadow: 0 0 70px rgba(168, 85, 247, 0.3); }
+        }
+
+        /* ----- USERNAME & BIO ----- */
+        .display-name {
+            color: #ffffff;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            margin-top: 6px;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.15);
+        }
+        .display-name i {
+            color: #00d4ff;
+            font-size: 18px;
+            margin-left: 6px;
+        }
+
+        .bio-text {
+            color: #9ca3af;
+            font-size: 16px;
+            font-weight: 400;
+            margin-top: 4px;
+            letter-spacing: 0.5px;
+            padding: 0 6px;
+        }
+
+        .bio-text span {
+            color: #a855f7;
+            font-weight: 500;
+        }
+
+        /* ----- DIVIDER (neon line) ----- */
+        .divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00d4ff, #a855f7, transparent);
+            margin: 16px auto 18px;
+            border-radius: 10px;
+            opacity: 0.6;
+        }
+
+        /* ----- BUTTONS ----- */
+        .links-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 4px;
+        }
+
+        .link-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 16px 20px;
+            border-radius: 60px;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: #e5e7eb;
+            font-size: 17px;
+            font-weight: 550;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 60px;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.05), rgba(168, 85, 247, 0.05));
+            opacity: 0;
+            transition: opacity 0.25s;
+            pointer-events: none;
+        }
+        .link-btn:hover::after {
+            opacity: 1;
+        }
+        .link-btn:hover {
+            transform: scale(1.02);
+            border-color: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), 0 0 30px rgba(0, 212, 255, 0.05);
+        }
+
+        .link-btn i {
+            font-size: 24px;
+            width: 32px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        /* brand colors for icons */
+        .link-btn .fa-youtube { color: #ff0033; }
+        .link-btn .fa-instagram { color: #e4405f; }
+        .link-btn .fa-facebook { color: #1877f2; }
+        .link-btn .fa-envelope { color: #f59e0b; }
+
+        .link-btn .btn-label {
+            flex: 1;
+            text-align: left;
+            font-weight: 500;
+        }
+
+        .link-btn .arrow-icon {
+            color: #4b5563;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+        .link-btn:hover .arrow-icon {
+            color: #00d4ff;
+            transform: translateX(4px);
+        }
+
+        /* Special styling for Business Enquiry button - NO EMAIL VISIBLE */
+        .link-btn.business-btn {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(245, 158, 11, 0.02));
+            border: 1px solid rgba(245, 158, 11, 0.15);
+        }
+        .link-btn.business-btn:hover {
+            border-color: rgba(245, 158, 11, 0.3);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), 0 0 30px rgba(245, 158, 11, 0.08);
+        }
+        .link-btn.business-btn .fa-envelope {
+            color: #f59e0b;
+        }
+
+        /* ----- FOOTER (badge) ----- */
+        .footer-badge {
+            margin-top: 22px;
+            font-size: 12px;
+            color: #6b7280;
+            letter-spacing: 0.4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .footer-badge i {
+            color: #a855f7;
+            font-size: 10px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 480px) {
+            .biolink-card {
+                padding: 28px 18px 24px;
+                border-radius: 36px;
+            }
+            .profile-ring {
+                width: 90px;
+                height: 90px;
+            }
+            .display-name {
+                font-size: 24px;
+            }
+            .bio-text {
+                font-size: 14px;
+            }
+            .link-btn {
+                padding: 14px 16px;
+                font-size: 15px;
+                gap: 10px;
+            }
+            .link-btn i {
+                font-size: 20px;
+                width: 26px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .link-btn {
+                font-size: 13px;
+                padding: 12px 12px;
+            }
+            .link-btn i {
+                font-size: 17px;
+                width: 22px;
+            }
+            .display-name {
+                font-size: 20px;
+            }
+            .bio-text {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="biolink-card">
+
+        <!-- ===== PROFILE PHOTO ===== -->
+        <div class="profile-wrapper">
+            <div class="profile-ring">
+                <!-- Replace src with your own image URL -->
+                <img
+                src="https://ui-avatars.com/api/?name=FTSG&size=120&background=1a1a2e&color=00d4ff&bold=true&font-size=0.5"
+                alt="Profile Photo"
+                />
+            </div>
+        </div>
+
+        <!-- ===== NAME & BIO ===== -->
+        <div class="display-name">
+            FTSG VLOGS <i class="fas fa-bolt"></i>
+        </div>
+        <div class="bio-text">
+            🌾 Farmer · 🎮 Gamer · <span>📹 Vlogger</span>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- ===== BUTTONS ===== -->
+        <div class="links-grid">
+
+            <!-- YouTube -->
+            <a href="https://youtube.com/@ftsgvlogs" class="link-btn" target="_blank">
+                <i class="fab fa-youtube"></i>
+                <span class="btn-label">YouTube</span>
+                <span class="arrow-icon"><i class="fas fa-chevron-right"></i></span>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://instagram.com/ftsgvlogs" class="link-btn" target="_blank">
+                <i class="fab fa-instagram"></i>
+                <span class="btn-label">Instagram</span>
+                <span class="arrow-icon"><i class="fas fa-chevron-right"></i></span>
+            </a>
+
+            <!-- Facebook -->
+            <a href="https://www.facebook.com/share/1JNvhTnvVQ/" class="link-btn" target="_blank">
+                <i class="fab fa-facebook"></i>
+                <span class="btn-label">Facebook</span>
+                <span class="arrow-icon"><i class="fas fa-chevron-right"></i></span>
+            </a>
+
+            <!-- Business Enquiry (NO EMAIL VISIBLE) -->
+            <a href="mailto:ftshivamvlogs@yahoo.com" class="link-btn business-btn" target="_blank">
+                <i class="fas fa-envelope"></i>
+                <span class="btn-label">Business Enquiry</span>
+                <span class="arrow-icon"><i class="fas fa-chevron-right"></i></span>
+            </a>
+
+        </div>
+
+        <!-- ===== FOOTER ===== -->
+        <div class="footer-badge">
+            <i class="fas fa-circle"></i>
+            <span>✨ All your links in one place</span>
+            <i class="fas fa-circle"></i>
+        </div>
+
+    </div>
+
+</body>
+</html>
